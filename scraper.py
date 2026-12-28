@@ -6,7 +6,9 @@ from datetime import datetime, timezone
 
 import pandas as pd
 import requests
-from flask import Flask, jsonify, request, render_template
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill
+from flask import Flask, jsonify, request, render_template, send_file
 from jobspy import scrape_jobs
 
 try:
@@ -20,6 +22,21 @@ app = Flask(__name__)
 _DIR = os.path.dirname(os.path.abspath(__file__))
 _PROFILE_PATH = os.path.join(_DIR, "user_profile.json")
 _CREDS_PATH = os.path.join(_DIR, "credentials.json")
+_EXCEL_PATH = os.path.join(_DIR, "job_openings.xlsx")
+_EXCEL_COLUMNS = [
+    ("Job Title", "title"),
+    ("Company", "company"),
+    ("Location", "location"),
+    ("Job URL", "url"),
+    ("Date Posted", "date_posted"),
+    ("Source", "source"),
+    ("Job Type", "job_type"),
+    ("Remote", "is_remote"),
+    ("Salary Min", "salary_min"),
+    ("Salary Max", "salary_max"),
+    ("Resume Match (%)", "resume_match_percent"),
+    ("Description", "description"),
+]
 
 with open(_PROFILE_PATH, "r", encoding="utf-8") as _f:
     USER_PROFILE = json.load(_f)
@@ -101,6 +118,35 @@ def _is_best_fit(job: dict, min_score: float) -> bool:
 def _extract_skills(job: dict) -> list:
     text = f"{job.get('title', '')} {job.get('description', '')}".lower()
     return [skill for skill in _SKILLS if skill in text]
+
+
+def _write_jobs_excel(jobs: list) -> None:
+    workbook = Workbook()
+    worksheet = workbook.active
+    worksheet.title = "Job Openings"
+    worksheet.append([label for label, _ in _EXCEL_COLUMNS])
+
+    for job in jobs:
+        worksheet.append([job.get(key, "") for _, key in _EXCEL_COLUMNS])
+        url_cell = worksheet.cell(row=worksheet.max_row, column=4)
+        if isinstance(url_cell.value, str) and url_cell.value.startswith(("http://", "https://")):
+            url_cell.hyperlink = url_cell.value
+            url_cell.style = "Hyperlink"
+
+    header_fill = PatternFill(fill_type="solid", fgColor="1E293B")
+    for cell in worksheet[1]:
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = header_fill
+
+    worksheet.freeze_panes = "A2"
+    worksheet.auto_filter.ref = worksheet.dimensions
+    for column, width in {
+        "A": 32, "B": 24, "C": 24, "D": 55, "E": 18, "F": 14,
+        "G": 22, "H": 12, "I": 16, "J": 16, "K": 20, "L": 80,
+    }.items():
+        worksheet.column_dimensions[column].width = width
+
+    workbook.save(_EXCEL_PATH)
 
 
 def _sync_to_frontend(jobs_list: list, cycle_id: str) -> dict:
@@ -217,6 +263,7 @@ def scrape():
 
     filtered = [job for job in unique_jobs if _is_best_fit(job, min_score)]
     filtered.sort(key=lambda job: job["resume_match_percent"], reverse=True)
+    _write_jobs_excel(filtered)
     cycle_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
     return jsonify({
@@ -229,8 +276,21 @@ def scrape():
         "filter_applied": True,
         "min_match_percent": min_score,
         "hours_old": hours_old,
+        "excel_url": "/jobs.xlsx",
         "sync": _sync_to_frontend(filtered, cycle_id),
     })
+
+
+@app.route("/jobs.xlsx", methods=["GET"])
+def download_jobs_excel():
+    if not os.path.isfile(_EXCEL_PATH):
+        return jsonify({"error": "Run a job search before downloading the Excel file."}), 404
+    return send_file(
+        _EXCEL_PATH,
+        as_attachment=True,
+        download_name="linkedin_qa_job_openings.xlsx",
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    )
 
 
 @app.route("/sources", methods=["GET"])

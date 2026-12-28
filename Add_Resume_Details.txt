@@ -1,4 +1,6 @@
-Prashansh Kumar
+Comment: Add Resume details in plain text format here
+
+Prashansh
 QA Engineer | FinTech, Alt. Asset Management & Capital Markets
 Playwright (TS/JS), DWH Testing, SQL, Snowflake, ETL | ISTQB Certified
 kumar.prashansh@gmail.com | +91 8569897246 | linkedin.com/in/kumar-prashansh

@@ -77,6 +77,21 @@
             cursor: not-allowed;
         }
 
+        .download-btn {
+            background-color: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .download-btn:hover {
+            border-color: var(--primary);
+        }
+
         .status {
             color: var(--text-muted);
             font-size: 0.9rem;
@@ -225,6 +240,7 @@
             </select>
             <span class="status" id="status-text">Ready.</span>
             <div class="loader" id="loader"></div>
+            <a id="download-excel" class="download-btn" href="/jobs.xlsx" download hidden>Download Excel</a>
             <button id="scrape-btn" onclick="triggerScrape()">Scrape Jobs</button>
         </div>
     </div>
@@ -240,8 +256,10 @@
             const loader = document.getElementById('loader');
             const grid = document.getElementById('job-grid');
             const hoursOld = Number(document.getElementById('posting-age').value);
+            const downloadExcel = document.getElementById('download-excel');
 
             btn.disabled = true;
+            downloadExcel.hidden = true;
             statusText.innerText = "Scraping in progress... this may take a few minutes.";
             loader.style.display = "inline-block";
             grid.innerHTML = "";
@@ -260,6 +278,8 @@
                 if (!response.ok) throw new Error("Scrape failed: " + response.statusText);
 
                 const data = await response.json();
+                downloadExcel.href = data.excel_url;
+                downloadExcel.hidden = false;
                 statusText.innerText = `Found ${data.filtered_count} matching LinkedIn jobs from the past ${data.hours_old} hours (${data.raw_count} listings checked).`;
 
                 if (data.jobs.length === 0) {
