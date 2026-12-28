@@ -1,0 +1,68 @@
+Prashansh Kumar
+QA Engineer | FinTech, Alt. Asset Management & Capital Markets
+Playwright (TS/JS), DWH Testing, SQL, Snowflake, ETL | ISTQB Certified
+kumar.prashansh@gmail.com | +91 8569897246 | linkedin.com/in/kumar-prashansh
+PROFESSIONAL SUMMARY
+ISTQB-certified QA Engineer with 3+ years of experience in black-box testing of enterprise and multi-tenant cloud data
+warehouses on SQL Server. Expertise in AI-assisted Playwright (TypeScript/JavaScript) automation with Page Object Model,
+Git, CI/CD, and Azure DevOps, backed by hands-on experience with Selenium (Java, TestNG). Leveraging GenAI tools
+(GitHub Copilot, Gemini, Claude) for test design, test data, scripting, and maintenance, including a custom AI agent that cut
+test-design effort by ~40%. Strong in DWH, ETL, financial reconciliation for performance validation and reporting.
+PROFESSIONAL EXPERIENCE
+Indus Valley Partners (IVP), Noida | Sep 2023 – Present
+QA Engineer | Oct 2025 – Present
+• Built and scaled Playwright (TypeScript/JavaScript) smoke and regression suites using Page Object Model (POM) and
+JSON-driven test data within Azure DevOps CI/CD pipelines, automating ~3,000 test cases (~90% regression coverage)
+with GenAI-assisted script maintenance.
+• Developed a custom AI agent using GitHub Copilot Chat and workspace instructions to generate test cases referencing
+existing repositories, FRDs, and UI patterns, reducing test-design effort by ~40%.
+• Executed cross-product System Integration Testing (SIT) across the Master Data Management (MDM) suite, validating
+upstream security data creation, normalization, and end-to-end (E2E) ETL pipelines.
+• Validated TWRR, XIRR, and Mod-Dietz calculation outputs and data parity across SQL Server (SSMS), Snowflake, and
+Databricks backends.
+• Verified Role-Based Access Control (RBAC) privileges and cross-tenant data isolation across reporting modules and data
+warehouse engines.
+• Created Playwright UI timing scripts to benchmark client-side report render times across growing data volumes and track
+front-end responsiveness at scale.
+• Managed QA build deployments on Kubernetes, triaged service failures via ArgoCD and OpenSearch logs, executed buildacceptance and Scalar API testing, and delivered release sign-offs ahead of Implementation handoff.
+• Delivered L&D technical and domain training sessions, led shift-left test and automation code reviews, and partnered with
+Product, Dev, and Implementation teams across Agile ceremonies.
+Associate QA Engineer | Sep 2023 – Sep 2025
+• Authored functional, integration, end-to-end (E2E), and regression test scenarios, test cases, and edge cases from product
+requirements, user stories, and defect tickets.
+• Executed black-box, smoke, functional, regression, integration, performance, and end-to-end (E2E) testing across multitenant web and enterprise applications.
+• Authored synthetic financial datasets (cashflows and time-weighted series) and created SQL-to-Excel reconciliation
+workflows to validate ETL pipelines, TWRR, XIRR, and Mod-Dietz calculations, and UI report accuracy.
+• Maintained and updated Selenium (Java, TestNG, Maven, POM) regression suites for the enterprise product, authored
+JMeter API test plans, and transitioned to Scalar API testing on the cloud platform.
+• Voluntarily participated in POC evaluations of BrowserStack, TestCompanion, and Playwright for stability and speed,
+supporting initial Playwright (JS/TS, POM) framework setup with GitHub Copilot.
+• Mentored and onboarded new QA hires on data management products, financial domain workflows, and automation
+standards, and managed defect lifecycle and release tracking in Azure DevOps and FogBugz across Scrum cycles.
+TECHNICAL SKILLS
+• Automation & Frameworks: Playwright (TypeScript, JavaScript), Selenium WebDriver (Java, TestNG, Maven), Page
+Object Model (POM), JSON-Driven Test Data, Playwright Trace Viewer, Script Optimization
+• Languages: TypeScript, JavaScript, Java, SQL, Python (Basic)
+• Data & Reporting Validation: SQL Server (SSMS), Snowflake, Databricks, ETL Testing, Data Warehouse Testing,
+Financial Data Reconciliation, Synthetic Financial Test Data, SSRS Report Validation, Excel
+• API & Performance Testing: JMeter, Scalar, UI Performance Scripting (Playwright)
+• CI/CD, Environments & Tools: Azure DevOps (Pipelines, Boards, Test Plans), Git, Kubernetes, ArgoCD, OpenSearch
+(Log Analysis), Docker (Basic), FogBugz, Linux
+• GenAI & AI-Augmented Testing: GitHub Copilot, Gemini, Claude, Custom AI Test-Case Agent, AI Test-Case
+Generation
+• QA Practices & Methodology: Functional, Black Box, System Integration (SIT), End-to-End (E2E), Regression, Smoke,
+Sanity, Exploratory Testing, Ad-hoc Testing, API, Performance, Data Validation, Build Acceptance, Agile/Scrum, SDLC,
+STLC
+• Test Process: Test Case Design, Test Planning, Defect Tracking, Test Reporting, Bug Analysis, Peer Review, Shift-Left
+Testing, Release Sign-Off
+• Domain: Asset & Investment Management, Investment Performance Measurement (TWRR, XIRR, Mod-Dietz), Financial
+Data Reconciliation
+CERTIFICATIONS & TRAINING
+• ISTQB Certified Tester – Foundation Level (CTFL), 2026
+• Snowflake & SnowSQL Training
+• Linux for Software Testing
+• Core Java Training (DUCAT)
+• Docker & Kubernetes (Basics)
+EDUCATION
+B.Tech. in Computer Science & Engineering,
+Kurukshetra University, 2023 (8.2 SGPA)

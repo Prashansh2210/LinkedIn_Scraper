@@ -1,0 +1,10 @@
+services:
+  jobflow:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./credentials.json:/app/credentials.json:ro
+      - ./user_profile.json:/app/user_profile.json:ro
+      - ./Add_Resume_Details.txt:/app/Add_Resume_Details.txt:ro
+    restart: unless-stopped
